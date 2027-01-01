@@ -74,7 +74,7 @@ export default function Hero({ isLoaded }) {
     <section
       id="top"
       ref={rootRef}
-      className="relative min-h-[100svh] scroll-mt-20 overflow-hidden bg-paper pt-24"
+      className="relative min-h-[100svh] scroll-mt-20 overflow-hidden bg-paper pt-20 md:pt-24"
     >
       <div className="hero-web hero-web-left pointer-events-none absolute -left-16 -top-10 z-0 w-[46vw] max-w-[520px] text-ink mix-blend-multiply">
         <div className="mx-auto h-16 w-px bg-ink/25 md:h-24" />
@@ -85,80 +85,53 @@ export default function Hero({ isLoaded }) {
         <SpiderWeb className="w-full" flip />
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-6rem)] max-w-7xl items-end gap-8 px-5 pb-10 md:grid-cols-[1.05fr_0.95fr] md:px-10 md:pb-14">
-        <div className="pb-4 md:pb-10">
-          <p className="hero-copy mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-accent">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-end gap-3 px-5 md:min-h-[calc(100svh-6rem)] md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:px-10">
+        <div className="pb-0 md:pb-20">
+          <p className="hero-copy mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent md:mb-6 md:text-[11px] md:tracking-[0.32em]">
             <SpiderSvg className="h-4 w-4" />
             Bengaluru · Web Developer
           </p>
 
-          <h1 className="font-display text-[clamp(3.4rem,15vw,7.2rem)] font-extrabold leading-[0.82] tracking-[-0.04em] uppercase">
+          <h1 className="font-display text-[clamp(2.9rem,13.5vw,4.5rem)] font-extrabold leading-[0.84] tracking-[-0.04em] uppercase md:text-[clamp(3.4rem,15vw,7.2rem)] md:leading-[0.82]">
             <span className="hero-line block">Mohan</span>
             <span className="hero-line block text-accent">Builds</span>
           </h1>
 
-          <p className="hero-copy mt-6 max-w-md font-serif text-xl italic leading-snug text-ink/75 md:text-2xl">
+          <p className="hero-copy mt-3 max-w-md font-serif text-lg italic leading-snug text-ink/75 md:mt-6 md:text-2xl">
             Responsive interfaces, REST-driven products, and work that holds together under pressure.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
             <a
               href="#work"
-              className="hero-cta inline-flex items-center rounded-full bg-ink px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_10px_24px_rgba(17,17,17,0.18)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(17,17,17,0.22)]"
+              className="hero-cta inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_10px_24px_rgba(17,17,17,0.18)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(17,17,17,0.22)] md:px-6 md:py-3 md:text-[11px]"
             >
               View work
             </a>
             <a
               href="#contact"
-              className="hero-cta inline-flex items-center rounded-full border border-ink/20 bg-white/60 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+              className="hero-cta inline-flex items-center rounded-full border border-ink/20 bg-white/60 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent md:px-6 md:py-3 md:text-[11px]"
             >
               Contact
             </a>
           </div>
         </div>
 
-        <div ref={photoWrapRef} className="relative w-full aspect-[3/4] min-h-[460px] md:min-h-[530px] mb-2 md:mb-0">
-          {/* Card 1: Professional Portrait */}
-          <div className="absolute top-0 left-[2%] w-[46%] -rotate-6 z-20 bg-white p-2 pb-5 rounded-[2px] shadow-[0_10px_30px_rgba(17,17,17,0.12)] transition-all duration-300 hover:scale-105 hover:z-40 hover:shadow-[0_18px_40px_rgba(17,17,17,0.18)] group">
-            <div className="relative aspect-[3/4] overflow-hidden bg-mist">
-              <img
-                src="/profile.png"
-                alt="Mohan G Portrait"
-                className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <p className="mt-2 text-center font-serif italic text-[10px] tracking-wide text-ink/65">
-              Mohan G. — Developer
-            </p>
-          </div>
+        <div
+          ref={photoWrapRef}
+          className="relative flex items-end justify-center md:justify-end self-end"
+        >
+          {/* Subtle crimson halo behind standing cutout */}
+          <div className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 md:left-auto md:right-12 md:translate-x-0 h-[55%] w-[65%] max-w-[300px] rounded-full bg-accent/12 blur-3xl" />
 
-          {/* Card 2: Hanging Spider-Man */}
-          <div className="absolute top-[8%] right-[2%] w-[44%] rotate-6 z-30 bg-white p-2 pb-5 rounded-[2px] shadow-[0_10px_30px_rgba(17,17,17,0.12)] transition-all duration-300 hover:scale-105 hover:z-40 hover:shadow-[0_18px_40px_rgba(17,17,17,0.18)] group">
-            <div className="relative aspect-[3/4] overflow-hidden bg-mist">
-              <img
-                src="/image2.png"
-                alt="Hanging Spider-Man"
-                className="w-full h-full object-cover object-[center_60%] grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <p className="mt-2 text-center font-serif italic text-[10px] tracking-wide text-ink/65">
-              Hang in there
-            </p>
-          </div>
-
-          {/* Card 3: Crouched Spider-Man */}
-          <div className="absolute bottom-[2%] left-[26%] w-[46%] -rotate-2 z-10 bg-white p-2 pb-5 rounded-[2px] shadow-[0_10px_30px_rgba(17,17,17,0.12)] transition-all duration-300 hover:scale-105 hover:z-40 hover:shadow-[0_18px_40px_rgba(17,17,17,0.18)] group">
-            <div className="relative aspect-[3/4] overflow-hidden bg-mist">
-              <img
-                src="/image.png"
-                alt="Crouched Spider-Man"
-                className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <p className="mt-2 text-center font-serif italic text-[10px] tracking-wide text-ink/65">
-              Spidey Presence
-            </p>
-          </div>
+          <img
+            src="/profile-cutout.png"
+            alt="Mohan G standing in Spider-Man suit"
+            className="relative z-10 h-[44svh] max-h-[400px] min-h-[250px] w-auto object-contain object-bottom grayscale transition-all duration-500 hover:grayscale-0 md:h-[78svh] md:max-h-[760px] md:min-h-[360px] md:mr-6"
+            style={{
+              filter: "drop-shadow(0 20px 30px rgba(17,17,17,0.18))",
+            }}
+          />
         </div>
       </div>
     </section>

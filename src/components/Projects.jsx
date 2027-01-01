@@ -7,12 +7,44 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
-    title: "MAVERICKS",
-    description: "AI-powered civic grievance portal built for Build for Bengaluru 2.0 @ SKIT. Features automated issue identification, grievance reporting, and heatmaps.",
-    tech: ["AI", "Computer Vision", "Supabase", "Leaflet Maps", "Heatmap", "Admin Dashboard"],
-    git: null,
-    badge: "🏆 Hackathon Expo Finalist",
+    title: "SafeOps",
+    description: "Two-tier zero-trust AIOps observability platform that strips secrets and hashes hostnames locally before sending sanitized telemetry for anomaly detection and incident correlation.",
+    tech: ["Python", "FastAPI", "SQLite", "Pydantic", "JavaScript"],
+    git: "https://github.com/mithumohan00-ship-it/SafeOps",
+    badge: "🔒 AIOps Hackathon",
     type: "Hackathon"
+  },
+  {
+    title: "MARS-X",
+    description: "Autonomous human Marswalk mission planner and 3D terrain traversal simulator built for the NASA Space Apps Challenge with real-time EVA telemetry and WebGL shaders.",
+    tech: ["React 19", "Three.js", "Vite", "WebGL 2.0", "JavaScript"],
+    git: "https://github.com/mithumohan00-ship-it/mars-x",
+    badge: "🚀 NASA Space Apps",
+    type: "Hackathon"
+  },
+  {
+    title: "Attendify",
+    description: "Minimalist attendance and automated parent notification platform with trainer-centric roll call, WhatsApp alert staging, a live phone preview, and Supabase sync.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Vite"],
+    git: "https://github.com/mithumohan00-ship-it/Atendify",
+    badge: "Full-Stack Web",
+    type: "Software"
+  },
+  {
+    title: "SkyReserve",
+    description: "Full-stack airline seat reservation platform pairing a Java backend powered by MergeSort, Binary Search, and Priority Queues with a React + Tailwind CSS frontend.",
+    tech: ["Java", "React", "Tailwind CSS", "DSA", "REST API"],
+    git: "https://github.com/mithumohan00-ship-it/Sky-reserve",
+    badge: "Full-Stack Web",
+    type: "Software"
+  },
+  {
+    title: "GlassCourt",
+    description: "Court-side badminton scoring web app with configurable sets and target points, live timer, serve tracking, undo/history, and shareable PNG match summaries.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Canvas"],
+    git: "https://github.com/mithumohan00-ship-it/Glass-court",
+    badge: "Interactive Web App",
+    type: "Software"
   },
   {
     title: "CivicEye",
@@ -245,7 +277,7 @@ export default function Projects() {
     <section
       id="projects"
       ref={rootRef}
-      className="relative bg-paper text-ink h-screen min-h-[600px] flex flex-col justify-between py-12 md:py-16 overflow-hidden border-t border-ink/10"
+      className="relative bg-paper text-ink h-[100svh] min-h-[580px] flex flex-col justify-between py-8 md:h-screen md:min-h-[600px] md:py-16 overflow-hidden border-t border-ink/10"
     >
       {/* Subtle Spider Web Background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none w-[90vw] max-w-[650px] aspect-square text-ink/[0.03]">
@@ -255,21 +287,21 @@ export default function Projects() {
       <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-10 flex flex-col items-center w-full">
         {/* Title */}
         <div className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent md:text-[11px] md:tracking-[0.32em]">
             Projects Showcase
           </p>
-          <h2 className="mt-4 font-serif text-5xl italic uppercase md:text-7xl">
+          <h2 className="mt-2 font-serif text-4xl italic uppercase md:mt-4 md:text-7xl">
             Web of Projects
           </h2>
-          <p className="mt-4 text-xs tracking-wider text-ink/50 uppercase">
+          <p className="mt-2 text-[10px] tracking-wider text-ink/50 uppercase md:mt-4 md:text-xs">
             Scroll down the page or click buttons to swipe cards · {index + 1} / {PROJECTS.length}
           </p>
         </div>
       </div>
 
       {/* 3D Stacked Deck (Vertically Centered) */}
-      <div className="relative z-10 w-full h-[400px] md:h-[460px] overflow-visible flex-grow flex items-center justify-center">
-        <div ref={trackRef} className="relative w-[300px] md:w-[380px] h-[370px] md:h-[430px]">
+      <div className="relative z-10 w-full h-[350px] md:h-[460px] overflow-visible flex-grow flex items-center justify-center">
+        <div ref={trackRef} className="relative w-[min(86vw,310px)] h-[340px] md:w-[380px] md:h-[430px]">
           {PROJECTS.map((project, idx) => {
             const isActive = idx === index;
 
@@ -277,7 +309,7 @@ export default function Projects() {
               <div
                 key={idx}
                 onClick={() => !isActive && handleCardClick(idx)}
-                className={`absolute inset-0 rounded-[3px] border p-6 flex flex-col justify-between select-none group cursor-pointer ${
+                className={`absolute inset-0 rounded-[3px] border p-5 md:p-6 flex flex-col justify-between select-none group cursor-pointer ${
                   isActive
                     ? "bg-white border-accent shadow-[0_20px_48px_rgba(143,20,24,0.12)]"
                     : "bg-white/95 border-ink/10 shadow-[0_8px_20px_rgba(17,17,17,0.04)]"
@@ -333,7 +365,7 @@ export default function Projects() {
                           e.stopPropagation();
                         }
                       }}
-                      className={`mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-accent bg-accent/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-200 ${
+                      className={`mt-4 md:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-accent bg-accent/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-200 ${
                         isActive ? "hover:bg-accent hover:text-white" : "pointer-events-none opacity-50"
                       }`}
                     >
@@ -343,7 +375,7 @@ export default function Projects() {
                       View Source
                     </a>
                   ) : (
-                    <span className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-black/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40 cursor-default">
+                    <span className="mt-4 md:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-black/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40 cursor-default">
                       {project.badge || "Concept Model"}
                     </span>
                   )}
@@ -356,7 +388,7 @@ export default function Projects() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-10 flex flex-col items-center w-full">
         {/* Navigation Controls */}
-        <div className="flex items-center gap-6 mt-6">
+        <div className="flex items-center gap-5 mt-3 md:gap-6 md:mt-6">
           <button
             onClick={handlePrev}
             disabled={index === 0}

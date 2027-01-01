@@ -7,21 +7,21 @@ gsap.registerPlugin(ScrollTrigger);
 const ITEMS = [
   {
     index: "01",
-    title: "Skillcraft Technology",
-    role: "Web Developer Intern · 2026",
+    title: "2+ Web Technology Internships",
+    role: "Skillcraft Technology · 2026",
     body: "Responsive pages, React applications, REST integrations, and performance work across collaborative Git workflows.",
   },
   {
     index: "02",
-    title: "5+ Hackathons",
+    title: "7+ Hackathons",
     role: "Builder · teammate · pitch",
-    body: "Shipped working demos under tight clocks across five-plus hackathons — scoping fast, pairing on React and APIs, and standing up to present what actually runs, not just what is on the slides.",
+    body: "Shipped working demos under tight clocks across seven-plus hackathons — scoping fast, pairing on React and APIs, and standing up to present what actually runs, not just what is on the slides.",
   },
   {
     index: "03",
-    title: "2+ Project Expos",
+    title: "5+ Project Expos",
     role: "Shortlisted",
-    body: "Shortlisted at two-plus project expos for prototypes that survived public review: a clear problem, a working build, and a walkthrough judges could follow without extra explanation.",
+    body: "Shortlisted at five-plus project expos for prototypes that survived public review: a clear problem, a working build, and a walkthrough judges could follow without extra explanation.",
   },
 ];
 
@@ -58,25 +58,25 @@ export default function Work() {
   }, []);
 
   return (
-    <section id="work" ref={rootRef} className="scroll-mt-24 border-t border-ink/10 bg-mist/50 py-20 md:py-28">
+    <section id="work" ref={rootRef} className="scroll-mt-24 border-t border-ink/10 bg-mist/50 py-14 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <p className="work-head text-[11px] font-semibold uppercase tracking-[0.32em] text-accent">
+        <p className="work-head text-[10px] font-semibold uppercase tracking-[0.28em] text-accent md:text-[11px] md:tracking-[0.32em]">
           Selected experience
         </p>
-        <h2 className="work-head mt-4 font-serif text-5xl italic uppercase md:text-7xl">
+        <h2 className="work-head mt-3 font-serif text-4xl italic uppercase md:mt-4 md:text-7xl">
           Threads of work
         </h2>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:mt-14 md:grid-cols-3">
           {ITEMS.map((item) => (
             <article
               key={item.index}
-              className="work-card group border border-ink/10 bg-paper p-7 transition-transform duration-200 hover:-translate-y-1"
+              className="work-card group border border-ink/10 bg-paper p-5 transition-transform duration-200 hover:-translate-y-1 md:p-7"
             >
               <p className="text-[11px] uppercase tracking-[0.28em] text-ink/40">{item.index}</p>
-              <h3 className="mt-6 font-display text-2xl font-bold leading-tight">{item.title}</h3>
-              <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-accent">{item.role}</p>
-              <p className="mt-5 font-serif text-lg leading-relaxed text-ink/75">{item.body}</p>
+              <h3 className="mt-4 font-display text-xl font-bold leading-tight md:mt-6 md:text-2xl">{item.title}</h3>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-accent md:text-[11px]">{item.role}</p>
+              <p className="mt-4 font-serif text-base leading-relaxed text-ink/75 md:mt-5 md:text-lg">{item.body}</p>
             </article>
           ))}
         </div>

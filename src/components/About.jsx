@@ -10,7 +10,6 @@ const TECH = ["React", "Node.js", "Express", "PostgreSQL", "MongoDB", "Docker"];
 export default function About() {
   const rootRef = useRef(null);
   const hangRef = useRef(null);
-  const frameRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -18,19 +17,18 @@ export default function About() {
 
     const ctx = gsap.context(() => {
       const isMobile = window.matchMedia("(max-width: 768px)").matches;
-      const drop = isMobile ? -420 : -800;
+      const drop = isMobile ? -260 : -360;
 
       gsap.set(".about-web", { y: -220, opacity: 0 });
       gsap.set(".about-eyebrow", { x: -48, opacity: 0, clipPath: "inset(0 100% 0 0)" });
       gsap.set(".about-heading", { y: 64, clipPath: "inset(100% 0 0 0)" });
       gsap.set(".about-copy", { y: 40, opacity: 0, rotateX: -45, transformOrigin: "50% 100%" });
       gsap.set(".tech-pill", { scale: 0.5, opacity: 0, y: 20 });
-      gsap.set(hangRef.current, { y: drop, autoAlpha: 0 });
+      gsap.set(hangRef.current, { y: drop, autoAlpha: 0, transformOrigin: "51.45% top" });
 
       const startAmbient = () => {
-        gsap.set(hangRef.current, { transformOrigin: "top center" });
         gsap.to(hangRef.current, {
-          rotate: isMobile ? 1.6 : 2.6,
+          rotate: isMobile ? 1.8 : 2.6,
           duration: 3.4,
           yoyo: true,
           repeat: -1,
@@ -47,14 +45,6 @@ export default function About() {
         gsap.to(".about-web-right", {
           rotate: -6,
           duration: 24,
-          yoyo: true,
-          repeat: -1,
-          ease: "sine.inOut",
-        });
-
-        gsap.to(frameRef.current, {
-          boxShadow: "0 18px 42px rgba(143,20,24,0.2), 0 0 34px rgba(143,20,24,0.2)",
-          duration: 2,
           yoyo: true,
           repeat: -1,
           ease: "sine.inOut",
@@ -104,8 +94,8 @@ export default function About() {
           {
             y: 0,
             autoAlpha: 1,
-            duration: 1.65,
-            ease: "elastic.out(0.78, 0.48)",
+            duration: 1.55,
+            ease: "elastic.out(0.76, 0.48)",
           },
           0.22
         )
@@ -142,7 +132,7 @@ export default function About() {
     <section
       id="about"
       ref={rootRef}
-      className="relative scroll-mt-24 border-t border-ink/10 bg-paper py-20 md:py-28"
+      className="relative scroll-mt-24 overflow-hidden border-t border-ink/10 bg-paper pb-14 md:pb-28"
     >
       <div className="about-web about-web-left pointer-events-none absolute left-[-4%] top-0 z-0 w-[38vw] max-w-[420px] text-ink mix-blend-multiply">
         <div className="mx-auto h-14 w-px bg-ink/20 md:h-24" />
@@ -153,46 +143,34 @@ export default function About() {
         <SpiderWeb className="w-full" flip />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-10">
-        <div className="flex justify-center md:justify-start">
-          <div ref={hangRef} className="flex flex-col items-center">
-            <div className="h-24 w-px bg-ink/50 md:h-44" />
-            <div
-              ref={frameRef}
-              className="group relative h-56 w-56 overflow-hidden rounded-full border-[10px] border-accent md:h-72 md:w-72"
+      <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-6 px-5 pt-14 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:px-10 md:pt-0">
+        {/* Hanging upside-down Spider-Man cutout: behind text on mobile, left column on desktop */}
+        <div className="pointer-events-none absolute right-2 top-0 z-0 flex justify-end md:pointer-events-auto md:static md:z-auto md:justify-start">
+          <div ref={hangRef} className="group relative flex w-[180px] flex-col items-start sm:w-[210px] md:w-[340px] md:ml-4">
+            <img
+              src="/image2-cutout.png"
+              alt="Mohan G hanging upside down in Spider-Man suit"
+              className="w-full h-auto select-none opacity-[0.18] grayscale transition-all duration-500 group-hover:grayscale-0 md:opacity-100"
               style={{
-                boxShadow: "0 14px 32px rgba(143,20,24,0.12), 0 0 22px rgba(143,20,24,0.12)",
+                filter: "drop-shadow(0 18px 28px rgba(17,17,17,0.16))",
               }}
-            >
-              {/* Normal portrait (default) */}
-              <img
-                src="/profile.png"
-                alt="Portrait of Mohan G"
-                className="absolute inset-0 h-full w-full scale-110 object-cover object-[center_12%] grayscale transition-all duration-500 group-hover:scale-[1.12] group-hover:opacity-0"
-              />
-              {/* Spider-Man portrait (hover reveal) */}
-              <img
-                src="/image2.png"
-                alt="Mohan G as Spider-Man"
-                className="absolute inset-0 h-full w-full scale-110 object-cover object-[center_60%] opacity-0 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:scale-[1.12] group-hover:grayscale-0"
-              />
-            </div>
+            />
           </div>
         </div>
 
-        <div>
-          <p className="about-eyebrow mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-accent">
+        <div className="relative z-10 pt-0 md:pt-28">
+          <p className="about-eyebrow mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent md:mb-5 md:text-[11px] md:tracking-[0.32em]">
             <SpiderSvg className="h-4 w-4" />
             The person behind the work
           </p>
 
-          <h2 className="about-heading font-serif text-5xl italic uppercase leading-[0.9] md:text-7xl">
+          <h2 className="about-heading font-serif text-4xl italic uppercase leading-[0.92] md:text-7xl md:leading-[0.9]">
             Built to
             <span className="block text-accent">hold weight</span>
           </h2>
 
           <div
-            className="mt-8 max-w-xl space-y-5 font-serif text-lg leading-relaxed text-ink/80 md:text-xl"
+            className="mt-5 max-w-xl space-y-4 font-serif text-base leading-relaxed text-ink/80 md:mt-8 md:space-y-5 md:text-xl"
             style={{ perspective: "1000px" }}
           >
             <p className="about-copy">
@@ -211,11 +189,11 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-2 md:mt-10 md:gap-2.5">
             {TECH.map((name) => (
               <span
                 key={name}
-                className="tech-pill cursor-default rounded-full border border-ink/15 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[0_6px_16px_rgba(17,17,17,0.06)] transition-colors duration-200 hover:bg-accent hover:text-white hover:shadow-[0_10px_20px_rgba(143,20,24,0.18)]"
+                className="tech-pill cursor-default rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[0_6px_16px_rgba(17,17,17,0.06)] transition-colors duration-200 hover:bg-accent hover:text-white hover:shadow-[0_10px_20px_rgba(143,20,24,0.18)] md:px-4 md:py-2 md:text-[11px]"
               >
                 {name}
               </span>

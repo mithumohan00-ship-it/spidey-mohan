@@ -7,6 +7,7 @@ import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Work from "./components/Work.jsx";
 import Projects from "./components/Projects.jsx";
+import Startups from "./components/Startups.jsx";
 import Contact from "./components/Contact.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -37,6 +38,7 @@ export default function App() {
       <About />
       <Work />
       <Projects />
+      <Startups />
       <Contact />
     </main>
   );

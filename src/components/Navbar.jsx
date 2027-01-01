@@ -26,6 +26,7 @@ export default function Navbar({ isLoaded }) {
     { href: "#about", label: "About" },
     { href: "#work", label: "Work" },
     { href: "#projects", label: "Projects" },
+    { href: "#startups", label: "Startups" },
     { href: "#contact", label: "Contact" },
   ];
 
