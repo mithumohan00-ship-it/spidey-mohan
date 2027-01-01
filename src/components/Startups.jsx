@@ -13,6 +13,8 @@ const STARTUPS = [
     summary:
       "A web agency crafting fast, modern websites, brand-first interfaces, and custom digital builds for businesses ready to stand out online.",
     tags: ["Web Design", "Development", "Branding"],
+    url: "https://webbnest.vercel.app/",
+    ctaLabel: "Visit Site",
   },
   {
     index: "02",
@@ -29,6 +31,7 @@ const STARTUPS = [
     summary:
       "An AI-enabled decision-making app built to distill complex inputs into clear, structured guidance for faster and smarter calls.",
     tags: ["AI", "Decision Support", "Web App"],
+    statusLabel: "Arriving Soon",
   },
 ];
 
@@ -129,15 +132,37 @@ export default function Startups() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-1.5 md:mt-7">
-                {startup.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-[2px] border border-ink/10 bg-white/70 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink/70"
+              <div>
+                <div className="mt-6 flex flex-wrap gap-1.5 md:mt-7">
+                  {startup.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-[2px] border border-ink/10 bg-white/70 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-ink/70"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {startup.url && (
+                  <a
+                    href={startup.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent bg-accent/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent transition-all duration-200 hover:bg-accent hover:text-white"
                   >
-                    {tag}
+                    {startup.ctaLabel || "Visit Site"}
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5h5m0 0v5m0-5L10 14" />
+                    </svg>
+                  </a>
+                )}
+
+                {!startup.url && startup.statusLabel && (
+                  <span className="mt-5 inline-flex w-full cursor-default items-center justify-center gap-2 rounded-full border border-ink/10 bg-black/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">
+                    {startup.statusLabel}
                   </span>
-                ))}
+                )}
               </div>
             </article>
           ))}
