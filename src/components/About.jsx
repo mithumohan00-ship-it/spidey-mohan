@@ -134,11 +134,11 @@ export default function About() {
       ref={rootRef}
       className="relative scroll-mt-24 overflow-hidden border-t border-ink/10 bg-paper pb-14 md:pb-28"
     >
-      <div className="about-web about-web-left pointer-events-none absolute left-[-4%] top-0 z-0 w-[38vw] max-w-[420px] text-ink mix-blend-multiply">
+      <div className="about-web about-web-left web-blend pointer-events-none absolute left-[-4%] top-0 z-0 w-[38vw] max-w-[420px] text-ink">
         <div className="mx-auto h-14 w-px bg-ink/20 md:h-24" />
         <SpiderWeb className="w-full" />
       </div>
-      <div className="about-web about-web-right pointer-events-none absolute right-[-6%] top-0 z-0 w-[34vw] max-w-[380px] text-ink mix-blend-multiply">
+      <div className="about-web about-web-right web-blend pointer-events-none absolute right-[-6%] top-0 z-0 w-[34vw] max-w-[380px] text-ink">
         <div className="mx-auto h-12 w-px bg-ink/20 md:h-20" />
         <SpiderWeb className="w-full" flip />
       </div>
@@ -193,7 +193,7 @@ export default function About() {
             {TECH.map((name) => (
               <span
                 key={name}
-                className="tech-pill cursor-default rounded-full border border-ink/15 bg-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[0_6px_16px_rgba(17,17,17,0.06)] transition-colors duration-200 hover:bg-accent hover:text-white hover:shadow-[0_10px_20px_rgba(143,20,24,0.18)] md:px-4 md:py-2 md:text-[11px]"
+                className="tech-pill cursor-default rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink shadow-[0_6px_16px_rgba(17,17,17,0.06)] transition-colors duration-200 hover:bg-accent hover:text-white hover:shadow-[0_10px_20px_rgba(143,20,24,0.18)] md:px-4 md:py-2 md:text-[11px]"
               >
                 {name}
               </span>

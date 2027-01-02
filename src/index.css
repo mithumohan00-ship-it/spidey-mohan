@@ -3,15 +3,116 @@
 @theme {
   --font-display: "Syne", sans-serif;
   --font-serif: "Cormorant Garamond", serif;
-  --color-ink: #111111;
-  --color-paper: #f3f1ee;
-  --color-mist: #e8e4de;
-  --color-accent: #8f1418;
-  --color-accent-deep: #6b0e12;
+  --color-ink: var(--theme-ink);
+  --color-paper: var(--theme-paper);
+  --color-mist: var(--theme-mist);
+  --color-surface: var(--theme-surface);
+  --color-accent: var(--theme-accent);
+  --color-accent-deep: var(--theme-accent-deep);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --theme-ink-light: #111111;
+  --theme-ink-dark: #f3f1ee;
+  --theme-paper-light: #f3f1ee;
+  --theme-paper-dark: #0f0e0e;
+  --theme-mist-light: #e8e4de;
+  --theme-mist-dark: #181616;
+  --theme-surface-light: #ffffff;
+  --theme-surface-dark: #1f1c1c;
+  --theme-accent-light: #8f1418;
+  --theme-accent-dark: #e03c41;
+  --theme-accent-deep-light: #6b0e12;
+  --theme-accent-deep-dark: #b9262b;
+
+  /* Default (light) fallbacks for browsers without light-dark() */
+  --theme-ink: var(--theme-ink-light);
+  --theme-paper: var(--theme-paper-light);
+  --theme-mist: var(--theme-mist-light);
+  --theme-surface: var(--theme-surface-light);
+  --theme-accent: var(--theme-accent-light);
+  --theme-accent-deep: var(--theme-accent-deep-light);
+
+  --glass-bg: rgba(255, 255, 255, 0.34);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --glass-shadow: rgba(17, 17, 17, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.52);
+  --status-bg: rgba(240, 253, 244, 0.65);
+  --status-border: rgba(34, 197, 94, 0.3);
+  --status-text: #15803d;
+  --scrollbar-track: #e8e4de;
+  --scrollbar-thumb: #8a847d;
+}
+
+/* Fallback dark mode for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-ink: var(--theme-ink-dark);
+    --theme-paper: var(--theme-paper-dark);
+    --theme-mist: var(--theme-mist-dark);
+    --theme-surface: var(--theme-surface-dark);
+    --theme-accent: var(--theme-accent-dark);
+    --theme-accent-deep: var(--theme-accent-deep-dark);
+    --glass-bg: rgba(24, 21, 21, 0.58);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.36);
+    --glass-hover: rgba(255, 255, 255, 0.1);
+    --status-bg: rgba(20, 83, 45, 0.25);
+    --status-border: rgba(74, 222, 128, 0.3);
+    --status-text: #86efac;
+    --scrollbar-track: #181616;
+    --scrollbar-thumb: #6f6868;
+  }
+}
+
+/* Reflect <meta name="color-scheme"> overrides into CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --glass-bg: rgba(24, 21, 21, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.36);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --status-bg: rgba(20, 83, 45, 0.25);
+  --status-border: rgba(74, 222, 128, 0.3);
+  --status-text: #86efac;
+  --scrollbar-track: #181616;
+  --scrollbar-thumb: #6f6868;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --glass-bg: rgba(255, 255, 255, 0.34);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --glass-shadow: rgba(17, 17, 17, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.52);
+  --status-bg: rgba(240, 253, 244, 0.65);
+  --status-border: rgba(34, 197, 94, 0.3);
+  --status-text: #15803d;
+  --scrollbar-track: #e8e4de;
+  --scrollbar-thumb: #8a847d;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --theme-ink: light-dark(var(--theme-ink-light), var(--theme-ink-dark));
+    --theme-paper: light-dark(var(--theme-paper-light), var(--theme-paper-dark));
+    --theme-mist: light-dark(var(--theme-mist-light), var(--theme-mist-dark));
+    --theme-surface: light-dark(var(--theme-surface-light), var(--theme-surface-dark));
+    --theme-accent: light-dark(var(--theme-accent-light), var(--theme-accent-dark));
+    --theme-accent-deep: light-dark(var(--theme-accent-deep-light), var(--theme-accent-deep-dark));
+  }
 }
 
 html {
   scroll-behavior: auto;
+  accent-color: var(--theme-accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 body {
@@ -20,6 +121,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-display);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
@@ -30,4 +132,76 @@ body {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+.glass-pill {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 28px var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.glass-pill-hover:hover {
+  background: var(--glass-hover);
+}
+
+.status-badge {
+  background: var(--status-bg);
+  border-color: var(--status-border);
+  color: var(--status-text);
+}
+
+/* Spiderweb blend mode adapts to light vs dark canvas */
+.web-blend {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .web-blend {
+    mix-blend-mode: screen;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .web-blend {
+  mix-blend-mode: screen;
+}
+
+/* Theme toggle icon visibility driven purely by active color-scheme */
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: block;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: block;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(10, 9, 9, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }

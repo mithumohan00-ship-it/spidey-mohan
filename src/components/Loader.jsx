@@ -87,14 +87,14 @@ export default function Loader({ onComplete, onExitComplete }) {
   return (
     <div
       ref={loaderRef}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink text-paper select-none overflow-hidden"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111111] text-[#f3f1ee] select-none overflow-hidden"
     >
       {/* Spider hanging from top thread */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
         {/* Thread line */}
-        <div ref={threadRef} className="w-[1.2px] bg-accent/70 origin-top" style={{ height: "0px" }} />
+        <div ref={threadRef} className="w-[1.2px] bg-[#c92a2f]/70 origin-top" style={{ height: "0px" }} />
         {/* Spider rotated upside-down */}
-        <div ref={spiderRef} className="text-accent -mt-1 origin-top">
+        <div ref={spiderRef} className="text-[#c92a2f] -mt-1 origin-top">
           <SpiderSvg className="w-8 h-8 rotate-180" />
         </div>
       </div>
@@ -102,18 +102,18 @@ export default function Loader({ onComplete, onExitComplete }) {
       {/* Large faint background web */}
       <div
         ref={webRef}
-        className="absolute w-[90vmin] h-[90vmin] text-paper pointer-events-none"
+        className="absolute w-[90vmin] h-[90vmin] text-[#f3f1ee] pointer-events-none"
       >
         <SpiderWeb className="w-full h-full" />
       </div>
 
       {/* Center content */}
       <div className="relative z-10 flex flex-col items-center text-center">
-        <div className="font-display text-[15vw] md:text-[8rem] font-black tracking-tighter leading-none text-accent">
+        <div className="font-display text-[15vw] md:text-[8rem] font-black tracking-tighter leading-none text-[#c92a2f]">
           <span ref={percentRef}>00</span>
-          <span className="text-paper/40 text-[7vw] md:text-[4rem] font-light ml-1">%</span>
+          <span className="text-[#f3f1ee]/40 text-[7vw] md:text-[4rem] font-light ml-1">%</span>
         </div>
-        <p className="mt-4 text-[10px] uppercase tracking-[0.4em] text-paper/50">
+        <p className="mt-4 text-[10px] uppercase tracking-[0.4em] text-[#f3f1ee]/50">
           Weaving experiences
         </p>
       </div>

@@ -311,8 +311,8 @@ export default function Projects() {
                 onClick={() => !isActive && handleCardClick(idx)}
                 className={`absolute inset-0 rounded-[3px] border p-5 md:p-6 flex flex-col justify-between select-none group cursor-pointer ${
                   isActive
-                    ? "bg-white border-accent shadow-[0_20px_48px_rgba(143,20,24,0.12)]"
-                    : "bg-white/95 border-ink/10 shadow-[0_8px_20px_rgba(17,17,17,0.04)]"
+                    ? "bg-surface border-accent shadow-[0_20px_48px_rgba(143,20,24,0.12)]"
+                    : "bg-surface/95 border-ink/10 shadow-[0_8px_20px_rgba(17,17,17,0.04)]"
                 }`}
               >
                 {/* Custom hanging spider-web thread on hover */}
@@ -375,7 +375,7 @@ export default function Projects() {
                       View Source
                     </a>
                   ) : (
-                    <span className="mt-4 md:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-black/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40 cursor-default">
+                    <span className="mt-4 md:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-ink/5 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40 cursor-default">
                       {project.badge || "Concept Model"}
                     </span>
                   )}
@@ -393,7 +393,7 @@ export default function Projects() {
             onClick={handlePrev}
             disabled={index === 0}
             aria-label="Previous Card"
-            className="h-12 w-12 rounded-full border border-ink/15 hover:border-accent hover:text-accent transition-all duration-200 flex items-center justify-center bg-white shadow-[0_4px_12px_rgba(17,17,17,0.04)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer hover:-translate-y-0.5 active:scale-95"
+            className="h-12 w-12 rounded-full border border-ink/15 hover:border-accent hover:text-accent transition-all duration-200 flex items-center justify-center bg-surface shadow-[0_4px_12px_rgba(17,17,17,0.04)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer hover:-translate-y-0.5 active:scale-95"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
@@ -403,7 +403,7 @@ export default function Projects() {
             onClick={handleNext}
             disabled={index === PROJECTS.length - 1}
             aria-label="Next Card"
-            className="h-12 w-12 rounded-full border border-ink/15 hover:border-accent hover:text-accent transition-all duration-200 flex items-center justify-center bg-white shadow-[0_4px_12px_rgba(17,17,17,0.04)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer hover:-translate-y-0.5 active:scale-95"
+            className="h-12 w-12 rounded-full border border-ink/15 hover:border-accent hover:text-accent transition-all duration-200 flex items-center justify-center bg-surface shadow-[0_4px_12px_rgba(17,17,17,0.04)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer hover:-translate-y-0.5 active:scale-95"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />

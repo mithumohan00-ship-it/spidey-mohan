@@ -9,6 +9,7 @@ import Work from "./components/Work.jsx";
 import Projects from "./components/Projects.jsx";
 import Startups from "./components/Startups.jsx";
 import Contact from "./components/Contact.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <main className={!isLoaded ? "h-screen overflow-hidden" : ""}>
+      <div id="scroll-top-sentinel" className="pointer-events-none h-0 w-0" aria-hidden="true" />
       {showLoader && (
         <Loader
           onComplete={handleComplete}
@@ -40,6 +42,7 @@ export default function App() {
       <Projects />
       <Startups />
       <Contact />
+      {isLoaded && <ScrollToTop />}
     </main>
   );
 }

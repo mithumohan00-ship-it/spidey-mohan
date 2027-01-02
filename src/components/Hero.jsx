@@ -73,14 +73,15 @@ export default function Hero({ isLoaded }) {
   return (
     <section
       id="top"
+      tabIndex={-1}
       ref={rootRef}
-      className="relative min-h-[100svh] scroll-mt-20 overflow-hidden bg-paper pt-20 md:pt-24"
+      className="relative min-h-[100svh] scroll-mt-20 overflow-hidden bg-paper pt-20 outline-none md:pt-24"
     >
-      <div className="hero-web hero-web-left pointer-events-none absolute -left-16 -top-10 z-0 w-[46vw] max-w-[520px] text-ink mix-blend-multiply">
+      <div className="hero-web hero-web-left web-blend pointer-events-none absolute -left-16 -top-10 z-0 w-[46vw] max-w-[520px] text-ink">
         <div className="mx-auto h-16 w-px bg-ink/25 md:h-24" />
         <SpiderWeb className="w-full" />
       </div>
-      <div className="hero-web hero-web-right pointer-events-none absolute -right-20 -top-8 z-0 w-[40vw] max-w-[460px] text-ink mix-blend-multiply">
+      <div className="hero-web hero-web-right web-blend pointer-events-none absolute -right-20 -top-8 z-0 w-[40vw] max-w-[460px] text-ink">
         <div className="mx-auto h-12 w-px bg-ink/25 md:h-20" />
         <SpiderWeb className="w-full" flip />
       </div>
@@ -104,13 +105,13 @@ export default function Hero({ isLoaded }) {
           <div className="mt-5 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
             <a
               href="#work"
-              className="hero-cta inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_10px_24px_rgba(17,17,17,0.18)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(17,17,17,0.22)] md:px-6 md:py-3 md:text-[11px]"
+              className="hero-cta inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-paper shadow-[0_10px_24px_rgba(17,17,17,0.18)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(17,17,17,0.22)] md:px-6 md:py-3 md:text-[11px]"
             >
               View work
             </a>
             <a
               href="#contact"
-              className="hero-cta inline-flex items-center rounded-full border border-ink/20 bg-white/60 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent md:px-6 md:py-3 md:text-[11px]"
+              className="hero-cta inline-flex items-center rounded-full border border-ink/20 bg-surface/60 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent md:px-6 md:py-3 md:text-[11px]"
             >
               Contact
             </a>

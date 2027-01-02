@@ -1,11 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import LegalDialog from "./LegalDialog.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Contact() {
   const rootRef = useRef(null);
+  const dialogRef = useRef(null);
+  const [legalTab, setLegalTab] = useState("ip");
+
+  const openLegal = (tab) => {
+    setLegalTab(tab);
+    dialogRef.current?.showModal();
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -41,11 +49,11 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" ref={rootRef} className="scroll-mt-24 overflow-hidden border-t border-ink/10 bg-paper pt-14 pb-8 md:pt-28 md:pb-16">
+    <section id="contact" ref={rootRef} className="scroll-mt-24 overflow-hidden border-t border-ink/10 bg-paper pt-14 pb-20 md:pt-28 md:pb-16">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <div className="relative grid items-end gap-6 md:grid-cols-[1.15fr_0.85fr] md:gap-8">
           <div className="relative z-10 pb-6 md:pb-10">
-            <div className="contact-line inline-flex items-center gap-2 rounded-full border border-green-500/25 bg-green-50/50 px-3 py-1 text-[8px] font-bold uppercase tracking-widest text-green-700 mb-4 md:px-3.5 md:py-1.5 md:text-[9px] md:mb-6">
+            <div className="contact-line status-badge inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[8px] font-bold uppercase tracking-widest mb-4 md:px-3.5 md:py-1.5 md:text-[9px] md:mb-6">
               <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
               Open to Work · Internship · Freelance
             </div>
@@ -99,11 +107,30 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="contact-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 border-t border-ink/10 pt-5 text-[10px] uppercase tracking-[0.24em] text-ink/35 md:pt-8 md:tracking-[0.28em]">
+        <div className="contact-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 border-t border-ink/10 pt-5 text-[10px] uppercase tracking-[0.24em] text-ink/45 md:pt-8 md:tracking-[0.28em]">
           <p>© {new Date().getFullYear()} Mohan G · Bengaluru</p>
-          <p>Built with ❤️ & Web-shooters</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              type="button"
+              onClick={() => openLegal("ip")}
+              className="cursor-pointer uppercase tracking-[0.22em] transition-colors hover:text-accent"
+            >
+              Copyright &amp; IP
+            </button>
+            <span aria-hidden="true" className="text-ink/25">·</span>
+            <button
+              type="button"
+              onClick={() => openLegal("a11y")}
+              className="cursor-pointer uppercase tracking-[0.22em] transition-colors hover:text-accent"
+            >
+              Accessibility
+            </button>
+          </div>
+          <p>Built with ❤️ &amp; Web-shooters</p>
         </div>
       </div>
+
+      <LegalDialog activeTab={legalTab} setActiveTab={setLegalTab} dialogRef={dialogRef} />
     </section>
   );
 }
